@@ -46,8 +46,6 @@ https://ascend.devcloud.huaweicloud.com/artifactory/ascend-pypi/nightly/memfabri
 https://github.com/sgl-project/sglang/actions/runs/45542499978/job/138966232133?pr=51818
 可以帮忙看下吗 https://github.com/sgl-project/sgl-kernel-npu/actions/runs/45822185655/job/139926950036?pr=1082
 
-https://www.openlibing.com/apps/pipelineDetail?pipelineId=1ad710b304574f0f967c2c24c15eff03&projectId=4
-https://www.openlibing.com/apps/pipelineDetail?pipelineId=ba10eb239aab4b14a59cf33f282c3ced&projectId=300057
-https://github.com/McZyWu/sgl-sglang/tree/feat/hisparse-lim-copysfa-opt-217-mtp
+https://ci.openeuler.openatom.cn/job/multiarch/job/manual-jobs/job/openeuler/job/UBSCore/job/DT/
 
 https://gitcode.com/boostkit/skills/actions/runs/2a82a128f9c0428a96967aabe0930f2e/workflow
