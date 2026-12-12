@@ -14,3 +14,5 @@ cd ${WORKSPACE}
 mkdir mf_release
 obsutil cp -r -f obs://obs-memfabric-hybrid/mf/${service_branch}/${release_number} mf_release -flat
 python3 -m twine upload --verbose -u __token__ -p ${pypi_token} mf_release/memfabric_hybrid-*_aarch64.whl
+
+https://eulermaker.openeuler.openatom.cn/package/build-record?osProject=BeiMing_openEuler2403_SP5&packageName=ubs-engine&jobId=cbs.A41212171600695NN4RZHG83
