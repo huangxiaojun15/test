@@ -1,18 +1,174 @@
-set -ex
-echo 'begin'
-# 下载obs
-mkdir /usr/local/obsutil
-wget --no-verbose https://obs-community.obs.cn-north-1.myhuaweicloud.com/obsutil/current/obsutil_linux_arm64.tar.gz
-tar -zxvf obsutil_linux_arm64.tar.gz -C /usr/local/obsutil/
-ln -sf "$(ls -d /usr/local/obsutil/obsutil_linux_arm64_* | sort -V | tail -n1)/obsutil" /usr/local/bin/obsutil
-export PYTHON_HOME=/opt/python/${py_version}
-export PATH=/opt/python/${py_version}/bin:/usr/bin:$PATH
-pip3 install twine
+#!/usr/bin/env bash
+set -euo pipefail
 
-obsutil config -i=${AK} -k=${SK} -e=obs.cn-north-4.myhuaweicloud.com
-cd ${WORKSPACE}
-mkdir mf_release
-obsutil cp -r -f obs://obs-memfabric-hybrid/mf/${service_branch}/${release_number} mf_release -flat
-python3 -m twine upload --verbose -u __token__ -p ${pypi_token} mf_release/memfabric_hybrid-*_aarch64.whl
+# 用法示例：
+#   bash build_npu_whl.sh ./dist_npu
+#   VERSION=0.5.14 bash build_npu_whl.sh ./dist_npu                    # 固定无 + 的版本（发公网 PyPI 必选）
+#   PKG_NAME=sglang-npu VERSION=0.5.14 bash build_npu_whl.sh ./dist_npu # 发公网 PyPI 时改独立包名
 
-https://eulermaker.openeuler.openatom.cn/package/build-record?osProject=BeiMing_openEuler2403_SP5&packageName=ubs-engine&jobId=cbs.A41212171600695NN4RZHG83
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+PYTHON_DIR="${REPO_ROOT}/python"
+OUT_DIR="${1:-${REPO_ROOT}/dist_npu}"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+PKG_NAME="${PKG_NAME:-}"
+
+export PYTHONDONTWRITEBYTECODE=1
+export SGLANG_BUILD_RUST_EXTS=none
+
+if [[ ! -f "${PYTHON_DIR}/pyproject_npu.toml" ]]; then
+  echo "ERROR: 未找到 ${PYTHON_DIR}/pyproject_npu.toml，请在 sglang 仓库内运行。" >&2
+  exit 1
+fi
+
+# 1. 检查 Python 版本与构建依赖
+"${PYTHON_BIN}" - <<'PY'
+import sys
+if sys.version_info < (3, 11):
+    raise SystemExit(f"ERROR: 需要 Python >= 3.11，当前为 {sys.version.split()[0]}")
+PY
+
+if ! "${PYTHON_BIN}" -c "import setuptools, setuptools_scm, wheel" >/dev/null 2>&1; then
+  echo "ERROR: 缺少构建依赖，请先安装：" >&2
+  echo "  ${PYTHON_BIN} -m pip install 'setuptools>=61.0' 'setuptools-scm>=8.0' wheel build" >&2
+  exit 1
+fi
+
+# 2. 备份原始文件，退出时无条件还原
+BACKUP_PYPROJECT="$(mktemp)"
+cp "${PYTHON_DIR}/pyproject.toml" "${BACKUP_PYPROJECT}"
+HAD_README=0; [[ -e "${PYTHON_DIR}/README.md" ]] && HAD_README=1
+HAD_LICENSE=0; [[ -e "${PYTHON_DIR}/LICENSE" ]] && HAD_LICENSE=1
+
+cleanup() {
+  cp "${BACKUP_PYPROJECT}" "${PYTHON_DIR}/pyproject.toml"
+  rm -f "${BACKUP_PYPROJECT}"
+  [[ "${HAD_README}" -eq 0 ]] && rm -f "${PYTHON_DIR}/README.md"
+  [[ "${HAD_LICENSE}" -eq 0 ]] && rm -f "${PYTHON_DIR}/LICENSE"
+  rm -rf "${PYTHON_DIR}/build" "${PYTHON_DIR}"/*.egg-info
+}
+trap cleanup EXIT
+
+# 3. 清理旧构建产物与源码 __pycache__，避免把 .pyc 缓存打进 wheel
+mkdir -p "${OUT_DIR}"
+rm -rf "${PYTHON_DIR}/build" "${PYTHON_DIR}"/*.egg-info
+find "${PYTHON_DIR}/sglang" -type d -name "__pycache__" -prune -exec rm -rf {} +
+find "${PYTHON_DIR}/sglang" -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete
+
+cp "${REPO_ROOT}/README.md" "${PYTHON_DIR}/README.md"
+cp "${REPO_ROOT}/LICENSE" "${PYTHON_DIR}/LICENSE"
+
+# 4. 基于 pyproject_npu.toml 生成临时 pyproject.toml，补齐排除规则（不修改原 pyproject_npu.toml）
+"${PYTHON_BIN}" - "${PYTHON_DIR}/pyproject_npu.toml" "${PYTHON_DIR}/pyproject.toml" "${PKG_NAME}" <<'PY'
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+src = Path(sys.argv[1]).read_text(encoding="utf-8")
+dst = Path(sys.argv[2])
+pkg_name = sys.argv[3].strip()
+
+# 排除 kernels/aot、__pycache__、*.pyc、*.pyo、*.so
+extra_excludes = '''[tool.setuptools.exclude-package-data]
+"*" = [
+  "__pycache__/*",
+  "**/__pycache__/*",
+  "*.pyc",
+  "**/*.pyc",
+  "*.pyo",
+  "**/*.pyo",
+  "*.so",
+  "**/*.so",
+  "*.a",
+  "**/*.a",
+]
+"sglang" = [
+  "kernels/aot/*",
+  "kernels/aot/**/*",
+]
+'''
+if "[tool.setuptools.exclude-package-data]" in src:
+    src = src.replace("[tool.setuptools.exclude-package-data]\n", extra_excludes, 1)
+else:
+    src += "\n" + extra_excludes
+
+if "sglang.kernels.aot*" not in src:
+    src = re.sub(
+        r'(\[tool\.setuptools\.packages\.find\]\s*exclude\s*=\s*\[)',
+        r'\1\n  "sglang.kernels.aot*",',
+        src,
+        count=1,
+    )
+
+if "sglang/kernels/aot*" not in src:
+    src = re.sub(
+        r'(\[tool\.wheel\]\s*exclude\s*=\s*\[)',
+        r'\1\n  "sglang/kernels/aot*",',
+        src,
+        count=1,
+    )
+
+# 可选替换包名（含 optional-dependencies 自引用）
+if pkg_name and pkg_name != "sglang":
+    src = re.sub(r'^name\s*=\s*"sglang"', f'name = "{pkg_name}"', src, count=1, flags=re.MULTILINE)
+    src = src.replace('"sglang[', f'"{pkg_name}[')
+
+# 校验生成的 TOML 语法合法
+tomllib.loads(src)
+dst.write_text(src, encoding="utf-8")
+PY
+
+# 5. 可选固定版本号
+if [[ -n "${VERSION:-}" ]]; then
+  export SETUPTOOLS_SCM_PRETEND_VERSION="${VERSION#v}"
+  echo ">>> 使用指定版本: ${SETUPTOOLS_SCM_PRETEND_VERSION}"
+fi
+
+# 6. 构建 wheel
+echo ">>> 开始构建精简 NPU wheel ..."
+(
+  cd "${PYTHON_DIR}"
+  if "${PYTHON_BIN}" -c "import build" >/dev/null 2>&1; then
+    "${PYTHON_BIN}" -m build --wheel --no-isolation --outdir "${OUT_DIR}"
+  else
+    "${PYTHON_BIN}" -m pip wheel . --no-build-isolation --no-deps -w "${OUT_DIR}"
+  fi
+)
+
+# 7. 严格校验产物内容
+WHEEL_PATH="$(ls -t "${OUT_DIR}"/*.whl | head -n 1)"
+"${PYTHON_BIN}" - "${WHEEL_PATH}" "${VERSION:-}" <<'PY'
+import sys
+import zipfile
+from email.parser import BytesParser
+
+whl, pinned_ver = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(whl) as zf:
+    infos = zf.infolist()
+    names = [i.filename for i in infos]
+    meta_file = [n for n in names if n.endswith(".dist-info/METADATA")][0]
+    meta = BytesParser().parsebytes(zf.read(meta_file))
+
+    pyc = [n for n in names if "__pycache__" in n or n.endswith((".pyc", ".pyo"))]
+    aot = [n for n in names if n.startswith("sglang/kernels/aot/")]
+    bins = [n for n in names if n.endswith((".so", ".a", ".dylib", ".dll"))]
+    deps = meta.get_all("Requires-Dist") or []
+    cuda_kw = ("cuda", "flashinfer", "sglang-kernel", "nvshmem", "cutlass", "nvidia", "sgl-fa3", "sgl-deep-ep", "sgl-deep-gemm", "sgl-flash-mla")
+    cuda_deps = [d for d in deps if any(k in d.lower() for k in cuda_kw)]
+
+    assert not pyc, f"仍包含 .pyc/__pycache__: {pyc[:5]}"
+    assert not aot, f"仍包含 kernels/aot: {aot[:5]}"
+    assert not bins, f"包含二进制库: {bins[:5]}"
+    assert not cuda_deps, f"误包含 CUDA 依赖: {cuda_deps}"
+    assert "sglang/_version.py" in names, "缺少 sglang/_version.py"
+    assert any(n.startswith("sglang/srt/hardware_backend/npu/") for n in names), "缺少 NPU 后端"
+    if pinned_ver:
+        assert "+" not in meta["Version"], f"版本号仍包含 '+': {meta['Version']}"
+
+    comp_mb = sum(i.compress_size for i in infos) / 1024 / 1024
+    raw_mb = sum(i.file_size for i in infos) / 1024 / 1024
+    print(f">>> 校验通过: {meta['Name']}=={meta['Version']}")
+    print(f"    文件数: {len(names)} | 压缩: {comp_mb:.2f} MB | 解压: {raw_mb:.2f} MB")
+PY
+
+ls -lh "${WHEEL_PATH}"
