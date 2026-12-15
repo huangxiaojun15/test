@@ -1,3 +1,6 @@
+https://quay.io/repository/atlas_inference/cann?tab=tags&tag=latest
+
+
 #!/usr/bin/env bash
 set -euo pipefail
 
