@@ -6,6 +6,8 @@ quay.io/atlas_inference/cann:9.3.0_20261214181000-a3-ubuntu22.04-py3.12
 #!/usr/bin/env bash
 set -euo pipefail
 
+https://github.com/Ascend/cann-container-image/actions/runs/49732173685
+
 # 用法示例：
 #   bash build_npu_whl.sh ./dist_npu
 #   VERSION=0.5.14 bash build_npu_whl.sh ./dist_npu                    # 固定无 + 的版本（发公网 PyPI 必选）
