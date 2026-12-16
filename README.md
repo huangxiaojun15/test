@@ -2,7 +2,8 @@ https://quay.io/repository/atlas_inference/cann?tab=tags&tag=latest
 quay.io/repository/atlas_inference:9.3.0_20261214181000-a3-ubuntu22.04-py3.12
 quay.io/repository/atlas_inference:9.3.0_20261214181000-950-ubuntu22.04-py3.12
 这两镜像存在吗
-
+quay.io/atlas_inference/cann:9.3.0_20261214181000-950-ubuntu22.04-py3.12  
+quay.io/atlas_inference/cann:9.3.0_20261214181000-a3-ubuntu22.04-py3.12  
 #!/usr/bin/env bash
 set -euo pipefail
 
