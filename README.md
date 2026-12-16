@@ -6,6 +6,10 @@ quay.io/atlas_inference/cann:9.3.0_20261214181000-a3-ubuntu22.04-py3.12
 #!/usr/bin/env bash
 set -euo pipefail
 
+python3 -m pip install cann-shmem==1.7.0 \
+  --index-url https://ascend.devcloud.huaweicloud.com/cann/pypi/simple/ \
+  --trusted-host ascend.devcloud.huaweicloud.com
+  
 https://github.com/Ascend/cann-container-image/actions/runs/49732173685
 
 # 用法示例：
