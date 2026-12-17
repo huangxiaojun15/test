@@ -1,3 +1,5 @@
+https://github.com/Ascend/cann-container-image
+
 swr.cn-north-4.myhuaweicloud.com/sglang/cann:9.3.0_20261214181000-950-ubuntu22.04-py3.12
 swr.cn-north-4.myhuaweicloud.com/sglang/cann:9.3.0_20261214181000-a3-ubuntu22.04-py3.12
 这两镜像存在吗
