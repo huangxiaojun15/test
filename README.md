@@ -2,6 +2,7 @@ https://e-share.obs-website.cn-north-1.myhuaweicloud.com/?v2token=4q5yVpQXqg8Dg6
 
 https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake_transfer_engine_memfabric-0.3.14-cp312-cp312-manylinux_2_35_aarch64.whl
 
+https://console.huaweicloud.com/obs/?locale=zh-cn&region=cn-southwest-2#/obs/manage/sglang-npu/summary?region=cn-southwest-2
 
 
 
