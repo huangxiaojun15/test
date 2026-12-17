@@ -4,7 +4,13 @@ https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake
 
 https://console.huaweicloud.com/obs/?locale=zh-cn&region=cn-southwest-2#/obs/manage/sglang-npu/summary?region=cn-southwest-2
 
-
+下半年H2绩效评价已启动，请大家在12月18日前提交2026年H2绩效自评到各自PL处@朱超@张勇 @史睿明 ，注意自评内容不要包含敏感信息和岗位用工不符信息，内容审核无误后再提交线上自评。
+【绩效考核人员】9月30日前入场人员
+【绩效事实周期】7月1日至今
+【绩效自评参考】字数100-300字，最多写3点，内容不要包含敏感信息及岗位用工不符信息
+    自评结果：B
+    自评绩效事实：1、参与2个需求特性测试，累计覆盖16+SR子需求场景，完成7+个B版本的全流程验证，执行用例数超过400+，提单10+，并完成HDK版本兼容性和补丁测试，累计执行用例600+，保障需求正常转测，推进版本节奏.
+2、实现相应需求的自动化，新增20+ AW，自动化用例400+，并进行自动化用例分析100+，在需求测试阶段实现自动化，推进测试进度.
 
 https://github.com/Ascend/cann-container-image
 
