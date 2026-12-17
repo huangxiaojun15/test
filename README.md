@@ -5,7 +5,12 @@ https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake
 https://console.huaweicloud.com/obs/?locale=zh-cn&region=cn-southwest-2#/obs/manage/sglang-npu/summary?region=cn-southwest-2
 
 自评结果：B
-自评绩效事实：1、作为CIE构建人员，参与多个需求版本的构建集成与发布，完成编译、打包、产物校验及归档，保障版本按计划转测和交付。2、维护优化CI构建流水线，处理编译、依赖及环境类构建问题多项，提升构建成功率与交付效率。3、配合研发定位构建失败及集成异常，完善构建说明和检查流程，减少重复问题，支撑版本质量和交付节奏。
+
+自评绩效事实：1、作为CIE构建人员，参与H2多个需求版本的构建集成与发布工作，按计划完成代码编译、组件打包、产物校验及归档，及时响应临时构建和补丁版本需求，保障各版本稳定输出并按节奏转测交付。
+
+2、持续参与CI构建流水线维护与优化，跟进编译环境、依赖配置和构建脚本问题，处理编译失败、依赖缺失、环境差异等构建异常多项，提升构建成功率与稳定性，保障版本构建和交付效率。
+
+3、配合研发和测试定位构建失败及集成问题，梳理完善构建说明、操作流程和检查项，减少重复问题发生；同时做好构建记录与版本追溯，支撑版本质量控制和交付进度。
 
 https://github.com/Ascend/cann-container-image
 
