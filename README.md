@@ -3,7 +3,8 @@ https://hub.docker.com/r/lmsysorg/sglang-npu-nightly/tags
 https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake_transfer_engine_memfabric-0.3.14-cp312-cp312-manylinux_2_35_aarch64.whl
 
 https://console.huaweicloud.com/obs/?locale=zh-cn&region=cn-southwest-2#/obs/manage/sglang-npu/summary?region=cn-southwest-2
-
+https://github.com/ascend-gha-runners/sync-tools/actions/runs/41154776446
+@文浪 ,浪哥，最近sgalng镜像从docker.io同步到swr和quay的流水线都失败了
 自评结果：B
 
 自评绩效事实：1、作为CIE构建人员，参与H2多个需求版本的构建集成与发布工作，按计划完成代码编译、组件打包、产物校验及归档，及时响应临时构建和补丁版本需求，保障各版本稳定输出并按节奏转测交付。
