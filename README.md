@@ -1,5 +1,5 @@
 https://e-share.obs-website.cn-north-1.myhuaweicloud.com/?v2token=4q5yVpQXqg8Dg6Jpe43IUbOXKxV2NRCaA0v+4Qs76nAzE7A4JvATL6dRbWPc6kJ52oL+klug2GRPV1tLIGrTrmx2DoHIMSu4Ur4u7ndkQxh4M+x8PptAMNrJdJmSQACVXgk8q26l9FIhnm6nrerG+BwURLHX1jBGh9aZPeQ8P1krekdbE7qi11eWBjF+u5iub5XWWvUAjoT3iK62Z1+K/EeegqLOJhWuGFqZYYKVWtVLt5UKOIXZMBHgvUPa+CziRSbSjk6+QJ4t8be1/uJNBhxDX7SkESTHqZ2fF8IasOkPMTy3VqfOdryh11aTLaOjhFVwxdutgSgVK/A0fUALDh4V87ZF5t9Q+W9nrdB5VYXFGzIxDMkeqV8vkujkyiL/EmudgvE7MPVVlM9KkZvwgUMwiOBtWhQTvhzL6MUvRSl++4Lcm+paTz6A6rTq/00xDTVq9Qt/Bjf28wrUx45uRWe4ikORHLfVMuVsQ3cgFczpNzlsYamonzBvcQqSDTd/ZryOKhv39RTQnFuCV50Kssp5HHuQbRFUont/R+hYfuApuX5VrDpmU83XhbKkpnb9m4bxNL5VREi4Oluc/3FctgMN2Cz9PZYu705Y0/s4LBviE8NA+VBVu3sz38j4SM7K_CX0AZQGUT3zM6KkPAu0hoEZvfzve+B4Qnhq2L5HdCzE=_XcNvFnKHcbi9whmIAE5Myg
-
+https://hub.docker.com/r/lmsysorg/sglang-npu-nightly/tags
 https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake_transfer_engine_memfabric-0.3.14-cp312-cp312-manylinux_2_35_aarch64.whl
 
 https://console.huaweicloud.com/obs/?locale=zh-cn&region=cn-southwest-2#/obs/manage/sglang-npu/summary?region=cn-southwest-2
