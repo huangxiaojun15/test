@@ -85,12 +85,7 @@ find "${PYTHON_DIR}/sglang" -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete
 cp "${REPO_ROOT}/README.md" "${PYTHON_DIR}/README.md"
 cp "${REPO_ROOT}/LICENSE" "${PYTHON_DIR}/LICENSE"
 
-# 4. 基于 pyproject_npu.toml 生成临时 pyproject.toml，补齐排除规则（不修改原 pyproject_npu.toml）
-"${PYTHON_BIN}" - "${PYTHON_DIR}/pyproject_npu.toml" "${PYTHON_DIR}/pyproject.toml" "${PKG_NAME}" <<'PY'
-import re
-import sys
-import tomllib
-from pathlib import Path
+https://github.com/baimangmang3/DeepGEMM-Ascend-public/tree/develop/main
 
 src = Path(sys.argv[1]).read_text(encoding="utf-8")
 dst = Path(sys.argv[2])
