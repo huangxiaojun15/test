@@ -40,6 +40,9 @@ python3 -m pip install cann-shmem==1.7.0 \
   
 https://github.com/Ascend/cann-container-image/actions/runs/49732173685
 
+
+这个就是你镜像中 media type 不是 docke ,而是 oci 的；
+云侧给的方案： 使用docker buildx build命令并增加--provenance=false参数（仅适用于自构建的镜像，第三方镜像不支持该规避方案）
 # 用法示例：
 #   bash build_npu_whl.sh ./dist_npu
 #   VERSION=0.5.14 bash build_npu_whl.sh ./dist_npu                    # 固定无 + 的版本（发公网 PyPI 必选）
