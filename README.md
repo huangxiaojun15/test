@@ -2,6 +2,7 @@ https://e-share.obs-website.cn-north-1.myhuaweicloud.com/?v2token=4q5yVpQXqg8Dg6
 https://hub.docker.com/r/lmsysorg/sglang-npu-nightly/tags
 https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake_transfer_engine_memfabric-0.3.14-cp312-cp312-manylinux_2_35_aarch64.whl
 
+docker buildx build --provenance=false --platform linux/amd64 -t swr.cn-north-4.myhuaweicloud.com/xxx/xxx:latest --output=type=image,push=true,oci-mediatypes=false
 # 安装并配置 obsutil 工具
               mkdir /usr/local/obsutil
               wget --no-verbose https://obs-community.obs.cn-north-1.myhuaweicloud.com/obsutil/current/obsutil_linux_arm64.tar.gz
