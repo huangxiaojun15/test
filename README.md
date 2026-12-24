@@ -11,6 +11,10 @@ https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake
               # 配置 OBS 凭据
               obsutil config -i=${AK_ASCEND} -k=${SK_ASCEND} -e=obs.cn-southwest-2.myhuaweicloud.com
 
+
+https://github.com/vstone-w/sglang-cann93-p250-wheels/tree/1224/wheels
+@黄孝君  依赖的wheel包，我都上传到私仓了，帮忙重出一个镜像，把这些打进去
+
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 python3 setup.py --arch-version 2201 --bin_deps all
 git submodule update --init --recursive
