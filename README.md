@@ -11,6 +11,8 @@ https://sglang-npu.obs.cn-southwest-2.myhuaweicloud.com/memfabric/1.3.1/mooncake
               # 配置 OBS 凭据
               obsutil config -i=${AK_ASCEND} -k=${SK_ASCEND} -e=obs.cn-southwest-2.myhuaweicloud.com
 
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+python3 setup.py --arch-version 2201 --bin_deps all
 自评绩效事实：1、作为CIE构建人员，参与H2多个需求版本的构建集成与发布工作，按计划完成代码编译、组件打包、产物校验及归档，及时响应临时构建和补丁版本需求，保障各版本稳定输出并按节奏转测交付。
 
 2、持续参与CI构建流水线维护与优化，跟进编译环境、依赖配置和构建脚本问题，处理编译失败、依赖缺失、环境差异等构建异常多项，提升构建成功率与稳定性，保障版本构建和交付效率。
