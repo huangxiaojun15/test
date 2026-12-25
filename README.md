@@ -12,6 +12,8 @@ docker buildx build --provenance=false --platform linux/amd64 -t swr.cn-north-4.
               # 配置 OBS 凭据
               obsutil config -i=${AK_ASCEND} -k=${SK_ASCEND} -e=obs.cn-southwest-2.myhuaweicloud.com
 
+
+obs://ascend-artifcat-packages/pypi/packages/ascend/repos/pypi/nightly/sglang-npu
 就是这个linthttps://github.com/sgl-project/sglang/blob/main/.github/workflows/lint.yml
 https://github.com/vstone-w/sglang-cann93-p250-wheels/tree/1224/wheels
 @黄孝君  依赖的wheel包，我都上传到私仓了，帮忙重出一个镜像，把这些打进去
