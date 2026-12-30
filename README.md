@@ -13,7 +13,7 @@ docker buildx build --provenance=false --platform linux/amd64 -t swr.cn-north-4.
               obsutil config -i=${AK_ASCEND} -k=${SK_ASCEND} -e=obs.cn-southwest-2.myhuaweicloud.com
 
 https://github.com/vstone-w/sglang-cann93-p250-wheels/tree/1229-kernel-ci/wheels
-
+runs-on: ${{ matrix.arch == 'x86_64' && 'linux-amd64-cpu-4' || 'linux-aarch64-cpu-4' }}
 obs://ascend-artifcat-packages/pypi/packages/ascend/repos/pypi/nightly/sglang-npu
 就是这个linthttps://github.com/sgl-project/sglang/blob/main/.github/workflows/lint.yml
 https://github.com/vstone-w/sglang-cann93-p250-wheels/tree/1224/wheels
